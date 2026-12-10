@@ -42,7 +42,11 @@ struct Frame<Content: View>: View {
             }
         }
         .widgetURL(URL(string: "garminwidgets://open"))
-        .containerBackground(for: .widget) { Palette.widget }
+        // Свой цвет фона macOS 26 высветляет стеклом: даже черный выходит серым (#525252 сверху).
+        // Системный фон рисуется как у виджетов Apple. Тема темная всегда: текст и графики белые,
+        // в светлой теме системный фон стал бы белым.
+        .containerBackground(.background, for: .widget)
+        .environment(\.colorScheme, .dark)
     }
 }
 
