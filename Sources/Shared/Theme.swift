@@ -13,6 +13,10 @@ extension Color {
 enum Palette {
     static let background = Color(hex: 0x111214)
     static let card = Color(hex: 0x1B1D21)
+    /// Подложка виджета как у виджетов Apple в темной теме (Календарь, Акции): нейтральный серый сверху
+    /// уходит в почти черный снизу. Цвета сняты со скриншота рабочего стола.
+    static let widget = LinearGradient(colors: [Color(hex: 0x282828), Color(hex: 0x0E0E0E)],
+                                       startPoint: .top, endPoint: .bottom)
     static let text = Color.white
     static let dim = Color.white.opacity(0.55)
     static let faint = Color.white.opacity(0.10)

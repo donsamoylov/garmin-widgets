@@ -42,7 +42,7 @@ struct Frame<Content: View>: View {
             }
         }
         .widgetURL(URL(string: "garminwidgets://open"))
-        .containerBackground(for: .widget) { Palette.background }
+        .containerBackground(for: .widget) { Palette.widget }
     }
 }
 

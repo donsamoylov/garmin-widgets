@@ -50,7 +50,7 @@ enum Render {
         view
             .padding(16)
             .frame(width: size.width, height: size.height)
-            .background(Palette.background)
+            .background(Palette.widget)
             .clipShape(RoundedRectangle(cornerRadius: 22, style: .continuous))
     }
 
