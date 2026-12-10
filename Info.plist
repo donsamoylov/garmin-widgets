@@ -6,6 +6,8 @@
 	<string>Garmin Widgets</string>
 	<key>CFBundleExecutable</key>
 	<string>GarminWidgets</string>
+	<key>CFBundleIconFile</key>
+	<string>AppIcon</string>
 	<key>CFBundleIdentifier</key>
 	<string>io.github.donsamoylov.garminwidgets</string>
 	<key>CFBundleName</key>
@@ -13,9 +15,9 @@
 	<key>CFBundlePackageType</key>
 	<string>APPL</string>
 	<key>CFBundleShortVersionString</key>
-	<string>1.0.0</string>
+	<string>__VERSION__</string>
 	<key>CFBundleVersion</key>
-	<string>1</string>
+	<string>__BUILD__</string>
 	<key>CFBundleURLTypes</key>
 	<array>
 		<dict>
@@ -27,6 +29,12 @@
 			</array>
 		</dict>
 	</array>
+	<key>GWUpdateRepo</key>
+	<string>donsamoylov/garmin-widgets</string>
+	<key>GWUpdatePublicKey</key>
+	<string>QUleJ5XHQ25LmqwBcpoloQLPN1P8rDE51XWxlbylAKw=</string>
+	<key>LSApplicationCategoryType</key>
+	<string>public.app-category.healthcare-fitness</string>
 	<key>LSMinimumSystemVersion</key>
 	<string>14.0</string>
 	<key>LSUIElement</key>

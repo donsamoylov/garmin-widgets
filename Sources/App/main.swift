@@ -4,7 +4,18 @@ import AppKit
 MainActor.assumeIsolated {
     let arguments = CommandLine.arguments
     if arguments.count >= 4, arguments[1] == "--render" {
-        exit(Render.run(dataPath: arguments[2], outDir: arguments[3]))
+        exit(Render.run(dataPath: arguments[2], outDir: arguments[3], screenshots: arguments.contains("--screenshots")))
+    }
+    // Проверка без окна: забрать данные с сохраненным входом и напечатать итог.
+    if arguments.count >= 2, arguments[1] == "--fetch" {
+        let done = DispatchSemaphore(value: 0)
+        Task.detached {
+            let reply = await GarminFetch.run()
+            print(reply.status, reply.message ?? "")
+            done.signal()
+        }
+        done.wait()
+        exit(0)
     }
 
     // Второй экземпляр не нужен: значок в меню уже есть.

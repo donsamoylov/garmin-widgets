@@ -1,0 +1,32 @@
+# Проверочная сборка Garmin Widgets на каждый push и pull request: приложение и виджеты под Apple Silicon и Intel.
+# Релизы выпускает tools/release.sh с Mac владельца: там лежит ключ, которым подписан архив для автообновления.
+name: Build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build
+        run: ./build.sh --zip
+
+      - name: Render the widgets from sample data
+        run: |
+          "build/Garmin Widgets.app/Contents/MacOS/GarminWidgets" --render Resources/sample.json build/render
+          ls build/render
+
+      - name: Upload build
+        uses: actions/upload-artifact@v4
+        with:
+          name: GarminWidgets-dev
+          path: build/GarminWidgets.zip

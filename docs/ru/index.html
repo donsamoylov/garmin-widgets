@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Garmin Widgets для Mac: виджеты HRV, тренировочной нагрузки и сна на рабочем столе</title>
+<meta name="description" content="Бесплатное приложение для Mac выводит данные Garmin Connect на рабочий стол: статус HRV с зонами, острая нагрузка с оптимальным диапазоном, готовность к тренировке, фокус нагрузки, оценка сна, Body Battery, стресс и пульс покоя за 30 дней.">
+<meta name="keywords" content="виджет garmin mac, garmin connect на mac, виджет garmin рабочий стол, виджет hrv, вариабельность пульса mac, тренировочная нагрузка garmin, готовность к тренировке, body battery mac, оценка сна garmin, виджеты macos garmin">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://donsamoylov.github.io/garmin-widgets/ru/">
+<link rel="alternate" hreflang="en" href="https://donsamoylov.github.io/garmin-widgets/">
+<link rel="alternate" hreflang="ru" href="https://donsamoylov.github.io/garmin-widgets/ru/">
+<link rel="alternate" hreflang="x-default" href="https://donsamoylov.github.io/garmin-widgets/">
+<link rel="icon" href="../favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="../icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Garmin Widgets">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:title" content="Garmin Widgets для Mac: виджеты HRV, тренировочной нагрузки и сна на рабочем столе">
+<meta property="og:description" content="Бесплатное приложение для Mac выводит данные Garmin Connect на рабочий стол: статус HRV с зонами, острая нагрузка с оптимальным диапазоном, готовность к тренировке, фокус нагрузки, оценка сна, Body Battery, стресс и пульс покоя за 30 дней.">
+<meta property="og:image" content="https://donsamoylov.github.io/garmin-widgets/social.jpg">
+<meta property="og:image:width" content="2400">
+<meta property="og:image:height" content="1260">
+<meta property="og:url" content="https://donsamoylov.github.io/garmin-widgets/ru/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0e0f13">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Garmin Widgets", "operatingSystem": "macOS 14 or later", "applicationCategory": "HealthApplication", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "inLanguage": "ru", "description": "Бесплатное приложение для Mac выводит данные Garmin Connect на рабочий стол: статус HRV с зонами, острая нагрузка с оптимальным диапазоном, готовность к тренировке, фокус нагрузки, оценка сна, Body Battery, стресс и пульс покоя за 30 дней.", "downloadUrl": "https://github.com/donsamoylov/garmin-widgets/releases/latest/download/GarminWidgets.zip", "url": "https://donsamoylov.github.io/garmin-widgets/ru/", "image": "https://donsamoylov.github.io/garmin-widgets/icon.png", "screenshot": "https://donsamoylov.github.io/garmin-widgets/screenshot-desktop.jpg", "license": "https://opensource.org/licenses/MIT", "isAccessibleForFree": true}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Есть ли официальное приложение Garmin Connect для Mac?", "acceptedAnswer": {"@type": "Answer", "text": "Нет. Garmin Connect есть только на телефоне и в браузере. Garmin Widgets показывает те же данные на рабочем столе Mac обычными виджетами macOS."}}, {"@type": "Question", "name": "Безопасно ли вводить пароль Garmin?", "acceptedAnswer": {"@type": "Answer", "text": "Приложение показывает страницу входа самого Garmin и пароль не видит. После входа Garmin выдает токен, он хранится на вашем Mac и доступен только вашему пользователю. Данные идут из Garmin прямо на Mac, промежуточного сервера нет."}}, {"@type": "Question", "name": "Какие данные показывает?", "acceptedAnswer": {"@type": "Answer", "text": "Статус HRV, острую нагрузку, фокус нагрузки, готовность к тренировке, оценку сна, Body Battery, стресс и пульс покоя за 30 дней, а еще VO2 max, если его считают часы. Что именно будет, зависит от модели часов."}}, {"@type": "Question", "name": "Как часто обновляется?", "acceptedAnswer": {"@type": "Answer", "text": "Каждые 30 минут и после пробуждения Mac, или сразу по кнопке обновления. Данные берутся из Garmin Connect, поэтому часы должны сначала синхронизироваться."}}, {"@type": "Question", "name": "Это приложение Garmin?", "acceptedAnswer": {"@type": "Answer", "text": "Нет, это независимое бесплатное приложение. Открытого API для личных данных у Garmin нет, поэтому оно обращается туда же, куда Garmin Connect, и может перестать работать, если Garmin это поменяет."}}]}</script>
+<style>
+:root{--bg:#0e0f13;--card:#17191e;--ink:#f2f3f5;--mute:#a3a8b3;--dim:#6f7480;--line:rgba(255,255,255,.08);
+--green:#3ccb6c;--yellow:#ffc21a;--red:#f0483e;--accent:#3ccb6c;--r:20px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.55 -apple-system,BlinkMacSystemFont,"SF Pro Text","Inter",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+.glow{position:fixed;inset:0;pointer-events:none;z-index:-1;background:
+radial-gradient(50vw 40vw at 15% 0%,rgba(60,203,108,.16),transparent 60%),
+radial-gradient(45vw 40vw at 90% 10%,rgba(164,92,240,.18),transparent 60%)}
+nav{display:flex;align-items:center;gap:12px;padding:20px 0}
+nav img{width:32px;height:32px}
+nav b{font-size:17px}
+nav .sp{flex:1}
+nav a{color:var(--mute);text-decoration:none;font-size:15px}
+nav a:hover{color:var(--ink)}
+header{text-align:center;padding:56px 0 28px}
+h1{font-size:clamp(34px,5.4vw,60px);line-height:1.08;letter-spacing:-.02em;font-weight:800;max-width:900px;margin:0 auto}
+.lead{color:var(--mute);font-size:clamp(18px,2vw,21px);max-width:760px;margin:20px auto 0}
+.cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:32px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:14px 24px;border-radius:14px;font-weight:650;text-decoration:none}
+.btn.main{background:var(--ink);color:#0e0f13}
+.btn.alt{border:1px solid var(--line);background:rgba(255,255,255,.04)}
+.btn:hover{opacity:.9}
+.meta{color:var(--dim);font-size:14px;margin-top:16px}
+.shot{margin:44px auto 0;max-width:1120px}
+.shot img{width:100%;height:auto;border-radius:var(--r);display:block;box-shadow:0 30px 80px rgba(0,0,0,.45)}
+section{padding:72px 0 0}
+h2{font-size:clamp(26px,3.4vw,36px);letter-spacing:-.01em;margin-bottom:24px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:24px}
+.card h3{font-size:19px;margin-bottom:8px}
+.card p{color:var(--mute);font-size:16px}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px;vertical-align:1px}
+.pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px;align-items:start}
+.pair img{width:100%;height:auto;border-radius:var(--r);display:block}
+ol{counter-reset:s;list-style:none;display:grid;gap:12px}
+ol li{counter-increment:s;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px 18px 64px;position:relative;color:var(--mute)}
+ol li b{color:var(--ink)}
+ol li:before{content:counter(s);position:absolute;left:20px;top:16px;width:30px;height:30px;border-radius:50%;background:var(--ink);color:#0e0f13;font-weight:700;display:grid;place-items:center;font-size:15px}
+details{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 22px;margin-bottom:10px}
+summary{cursor:pointer;font-weight:650;font-size:17px}
+details p{color:var(--mute);margin-top:10px}
+footer{color:var(--dim);font-size:14px;padding:72px 0 48px;text-align:center}
+footer a{color:var(--mute)}
+</style>
+</head>
+<body>
+<div class="glow"></div>
+<div class="wrap">
+<nav><img src="../icon.png" alt="" width="32" height="32"><b>Garmin Widgets</b><span class="sp"></span>
+<a href="https://github.com/donsamoylov/garmin-widgets">GitHub</a><a href="https://donsamoylov.github.io/garmin-widgets/" hreflang="en" lang="en">English</a></nav>
+<header>
+<h1>Данные Garmin виджетами на рабочем столе Mac</h1>
+<p class="lead">Статус HRV с зонами, нагрузка с оптимальным диапазоном, готовность, сон, Body Battery и стресс за 30 дней. Всегда на рабочем столе, без телефона.</p>
+<div class="cta"><a class="btn main" href="https://github.com/donsamoylov/garmin-widgets/releases/latest/download/GarminWidgets.zip">Скачать для Mac</a><a class="btn alt" href="https://github.com/donsamoylov/garmin-widgets">Код на GitHub</a></div>
+<p class="meta">Бесплатно / macOS 14 и новее / Apple Silicon и Intel / неофициальное, не связано с Garmin</p>
+</header>
+<div class="shot"><img src="../screenshot-desktop.jpg" width="2536" height="1380" alt="Garmin Widgets на рабочем столе Mac: статус HRV, острая нагрузка, фокус нагрузки, сон, стресс, готовность и пульс покоя"></div>
+<section><h2>Что показывает</h2><div class="grid"><div class="card"><h3><span class="dot" style="background:var(--green)"></span>Статус HRV</h3><p>30 ночей HRV, личная норма разбита на зоны: в норме, вне нормы, низкая. Линия среднего за 7 дней и значения за ночь, цвета как в Garmin Connect.</p></div><div class="card"><h3><span class="dot" style="background:var(--yellow)"></span>Тренировочная нагрузка</h3><p>Острая нагрузка на фоне оптимального диапазона, под графиком готовность к тренировке по дням. Фокус нагрузки: анаэробная, высокая и низкая аэробная против целевых.</p></div><div class="card"><h3><span class="dot" style="background:#35c3f3"></span>Сон, Body Battery, стресс</h3><p>Оценка сна, максимум и минимум Body Battery, средний стресс и пульс покоя по дням, с уровнем и средним за 30 дней.</p></div><div class="card"><h3><span class="dot" style="background:#a45cf0"></span>Нормы по возрасту</h3><p>Где ваши HRV, пульс покоя и VO2 max относительно опубликованных норм для вашего возраста и пола.</p></div><div class="card"><h3><span class="dot" style="background:#ff8a1f"></span>Панель в меню</h3><p>Все графики в одном окне из верхнего меню или по клику на любой виджет, при наведении видно любой день.</p></div><div class="card"><h3><span class="dot" style="background:var(--red)"></span>Обновляется само</h3><p>Новые версии ставятся сами. Каждое обновление сверяется с подписью, прежде чем заменить приложение.</p></div></div></section>
+<section><div class="pair">
+<img src="../screenshot-hrv.png" width="728" height="764" alt="HRV status widget" loading="lazy">
+<img src="../screenshot-load.png" width="728" height="764" alt="Training load widget" loading="lazy">
+</div></section>
+<section><h2>Как установить</h2><ol><li>Скачайте <b>GarminWidgets.zip</b> и перенесите <b>Garmin Widgets</b> в Программы.</li><li>Откройте. Приложение бесплатное и не заверено Apple, поэтому macOS сначала спросит: откройте <b>Системные настройки → Конфиденциальность и безопасность</b> и нажмите <b>Все равно открыть</b>.</li><li>Войдите в Garmin Connect в открывшемся окне. Это страница входа самого Garmin, пароль уходит только в Garmin.</li><li>Правый клик по рабочему столу, <b>Изменить виджеты</b>, найдите <b>Garmin Widgets</b> и перетащите нужные виджеты на стол.</li></ol></section>
+<section><div class="pair">
+<img src="../screenshot-panel.jpg" width="880" height="1660" alt="Панель Garmin Widgets в верхнем меню со всеми графиками" loading="lazy">
+<img src="../screenshot-norms.png" width="728" height="764" alt="Age norms widget" loading="lazy">
+</div></section>
+<section><h2>Вопросы</h2><details><summary>Есть ли официальное приложение Garmin Connect для Mac?</summary><p>Нет. Garmin Connect есть только на телефоне и в браузере. Garmin Widgets показывает те же данные на рабочем столе Mac обычными виджетами macOS.</p></details><details><summary>Безопасно ли вводить пароль Garmin?</summary><p>Приложение показывает страницу входа самого Garmin и пароль не видит. После входа Garmin выдает токен, он хранится на вашем Mac и доступен только вашему пользователю. Данные идут из Garmin прямо на Mac, промежуточного сервера нет.</p></details><details><summary>Какие данные показывает?</summary><p>Статус HRV, острую нагрузку, фокус нагрузки, готовность к тренировке, оценку сна, Body Battery, стресс и пульс покоя за 30 дней, а еще VO2 max, если его считают часы. Что именно будет, зависит от модели часов.</p></details><details><summary>Как часто обновляется?</summary><p>Каждые 30 минут и после пробуждения Mac, или сразу по кнопке обновления. Данные берутся из Garmin Connect, поэтому часы должны сначала синхронизироваться.</p></details><details><summary>Это приложение Garmin?</summary><p>Нет, это независимое бесплатное приложение. Открытого API для личных данных у Garmin нет, поэтому оно обращается туда же, куда Garmin Connect, и может перестать работать, если Garmin это поменяет.</p></details></section>
+<footer><p>Garmin и Garmin Connect — товарные знаки Garmin Ltd. или ее дочерних компаний. Приложение не связано с Garmin и не одобрено ею.</p><p style="margin-top:8px"><a href="https://github.com/donsamoylov/garmin-widgets">GitHub</a> / <a href="https://github.com/donsamoylov/garmin-widgets/blob/main/LICENSE">Лицензия MIT</a></p></footer>
+</div>
+</body>
+</html>

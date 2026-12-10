@@ -42,6 +42,7 @@ struct DashboardContent: View {
 }
 
 struct Dashboard: View {
+    @ObservedObject private var updater = Updater.shared
     @ObservedObject var state: AppState
     var signIn: () -> Void
     var quit: () -> Void
@@ -103,6 +104,14 @@ struct Dashboard: View {
                 } else {
                     Button("Sign in to Garmin Connect", action: signIn)
                 }
+                Divider()
+                if let version = updater.available {
+                    Button("Update to \(version)") { Task { await updater.install() } }
+                } else {
+                    Button("Check for Updates") { Task { await updater.check(manual: true) } }
+                }
+                Toggle("Update Automatically", isOn: $updater.automatic)
+                Text(updater.status ?? "Version \(updater.current)")
                 Divider()
                 Button("Quit Garmin Widgets", action: quit)
             } label: {

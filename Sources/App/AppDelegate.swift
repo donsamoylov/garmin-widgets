@@ -28,6 +28,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             self?.signInWindow = nil
         }
         NSApp.mainMenu = Self.menu()
+        LoginItem.install()
+        Updater.shared.start()
 
         // Раз в полчаса и после сна: Garmin пересчитывает показатели после синхронизации часов.
         timer = Timer.scheduledTimer(withTimeInterval: 30 * 60, repeats: true) { [weak self] _ in
